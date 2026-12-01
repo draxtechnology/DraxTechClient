@@ -51,41 +51,48 @@ namespace DraxClient
                 base.SetVisibleCore(value);
             }
         }
+        // "node,loop,zone,device" from what's typed in the boxes.  These used to add
+        // the TextBox objects themselves, which sent "System.Windows.Forms.TextBox,
+        // Text: 1" to the service: the node then read as 0, so a panel that needs it
+        // (RSM picks the module from it) dropped the command.
+        private string TargetValues() =>
+            $"{tbNode.Text.Trim()},{tbLoop.Text.Trim()},{tbZone.Text.Trim()},{tbIP.Text.Trim()}";
+
         private void btevacuate_Click(object sender, EventArgs e)
         {
-            sendcmd("Evacuate", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("Evacuate", TargetValues());
         }
         private void btAlert_Click(object sender, EventArgs e)
         {
-            sendcmd("Alert", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("Alert", TargetValues());
         }
         private void btReset_Click(object sender, EventArgs e)
         {
-            sendcmd("Reset", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("Reset", TargetValues());
         }
         private void btSilence_Click(object sender, EventArgs e)
         {
-            sendcmd("Silence", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("Silence", TargetValues());
         }
         private void btDisableDevice_Click(object sender, EventArgs e)
         {
-            sendcmd("DisableDevice", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("DisableDevice", TargetValues());
         }
         private void btEnableDevice_Click(object sender, EventArgs e)
         {
-            sendcmd("EnableDevice", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("EnableDevice", TargetValues());
         }
         private void btDisableZone_Click(object sender, EventArgs e)
         {
-            sendcmd("DisableZone", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("DisableZone", TargetValues());
         }
         private void btEnableZone_Click(object sender, EventArgs e)
         {
-            sendcmd("EnableZone", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("EnableZone", TargetValues());
         }
         private void btAnalogue_Click(object sender, EventArgs e)
         {
-            sendcmd("Analogue", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("Analogue", TargetValues());
         }
 
         private void btgetpanel_Click(object sender, EventArgs e)
@@ -223,7 +230,7 @@ namespace DraxClient
 
         private void btMute_Click(object sender, EventArgs e)
         {
-            sendcmd("MuteBuzzers", this.tbNode + "," + this.tbLoop + "," + this.tbZone + "," + this.tbIP);
+            sendcmd("MuteBuzzers", TargetValues());
         }
 
         private async void btAnalogueAll_Click(object sender, EventArgs e)
