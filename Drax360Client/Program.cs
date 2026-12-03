@@ -41,6 +41,9 @@ namespace DraxClient
         // out of range falls back to instance 1.
         public static int InstanceNumber { get; private set; } = 1;
 
+        // Set by "--testbox" on the command line (a desktop shortcut, say).
+        public static bool OpenTestBoxAtStart { get; private set; }
+
         public class HiddenAppContext : ApplicationContext
         {
             private frmprimary _mainForm;
@@ -55,6 +58,11 @@ namespace DraxClient
                 PipeManager.Start();
                 //_mainForm.Show();
                 //
+
+                // "--testbox": open the test box straight away, as AMX's TBSHOW
+                // would.  For a PC with no AMX to ask for it, e.g. a demo laptop
+                // with the service in fake mode.
+                if (OpenTestBoxAtStart) PipeManager.ShowTestBox();
 
                 //
                 //   This is the code needed when testing the testbox form
@@ -72,6 +80,7 @@ namespace DraxClient
         static void Main(string[] args)
         {
             InstanceNumber = ParseInstanceNumber(args);
+            OpenTestBoxAtStart = args.Any(a => a.Equals("--testbox", StringComparison.OrdinalIgnoreCase));
 
             using var mutex = new Mutex(initiallyOwned: true, SingleInstanceMutexName, out bool createdNew);
             if (!createdNew)
