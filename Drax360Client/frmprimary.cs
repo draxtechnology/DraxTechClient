@@ -125,46 +125,9 @@ namespace DraxClient
             return result;
         }
 
-        private async Task<string> sendserver(string message)
-        {
-            using (NamedPipeClientStream pipe = new NamedPipeClientStream(".", PipeProtocol.SendPipeName, PipeDirection.InOut))
-            {
-                pipe.Connect(5000);
-                pipe.ReadMode = PipeTransmissionMode.Message;
+        private Task<string> sendserver(string message) =>
+            PipeProtocol.SendAsync(message, 5000);
 
-                byte[] ba = Encoding.Default.GetBytes(message);
-                pipe.Write(ba, 0, ba.Length);
-
-                var result = await Task.Run(() =>
-                {
-                    return readmessage(pipe);
-                });
-
-                string strresponse = PipeProtocol.Decode(Encoding.Default.GetString(result));
-
-                Console.WriteLine("Response received from Send server: " + strresponse);
-
-                return strresponse;
-            }
-        }
-
-        private static byte[] readmessage(PipeStream pipe)
-        {
-            if (!pipe.IsConnected) return new byte[0];
-
-            byte[] buffer = new byte[1024];
-            using (var ms = new MemoryStream())
-            {
-                do
-                {
-                    var readBytes = pipe.Read(buffer, 0, buffer.Length);
-                    ms.Write(buffer, 0, readBytes);
-                }
-                while (!pipe.IsMessageComplete);
-
-                return ms.ToArray();
-            }
-        }
         private void updatestatus(string msg)
         {
             if (!string.IsNullOrEmpty(msg))

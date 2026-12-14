@@ -263,19 +263,8 @@ namespace DraxClient.Panels.RSM
 
         // ── Pipe helper ───────────────────────────────────────────────────────
 
-        private static string SendCmd(string cmd)
-        {
-            using var pipe = new NamedPipeClientStream(".", PipeProtocol.SendPipeName, PipeDirection.InOut);
-            pipe.Connect(3000);
-            pipe.ReadMode = PipeTransmissionMode.Message;
-            byte[] msg = Encoding.Default.GetBytes(cmd);
-            pipe.Write(msg, 0, msg.Length);
-            byte[] buf = new byte[4096];
-            using var ms = new MemoryStream();
-            do { int r = pipe.Read(buf, 0, buf.Length); ms.Write(buf, 0, r); }
-            while (!pipe.IsMessageComplete);
-            return PipeProtocol.Decode(Encoding.Default.GetString(ms.ToArray()));
-        }
+        private static string SendCmd(string cmd) =>
+            PipeProtocol.SendAsync(cmd, 3000).GetAwaiter().GetResult();
 
         // POCO matching PanelRSM.BuildNodeSnapshot() JSON schema
         private class NodeSnapshot

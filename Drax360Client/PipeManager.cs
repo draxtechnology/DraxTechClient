@@ -93,7 +93,9 @@ namespace DraxClient
         {
             try
             {
-                byte[] messageBytes = ReadPipeMessage(pipeServer);
+                // The service writes its command straight after connecting; a
+                // quiet connection is dropped rather than held for ever.
+                byte[] messageBytes = PipeProtocol.ReadMessageAsync(pipeServer, 5000).GetAwaiter().GetResult();
                 string strResponse = Encoding.UTF8.GetString(messageBytes);
                 Console.WriteLine("Message received: " + strResponse);
 
@@ -271,24 +273,6 @@ namespace DraxClient
             if (_testBox != null && !_testBox.IsDisposed)
             {
                 _testBox.Hide();
-            }
-        }
-
-        private static byte[] ReadPipeMessage(PipeStream pipe)
-        {
-            if (!pipe.IsConnected) return new byte[0];
-
-            byte[] buffer = new byte[2048];
-            using (var ms = new MemoryStream())
-            {
-                do
-                {
-                    int readBytes = pipe.Read(buffer, 0, buffer.Length);
-                    ms.Write(buffer, 0, readBytes);
-                }
-                while (!pipe.IsMessageComplete);
-
-                return ms.ToArray();
             }
         }
 

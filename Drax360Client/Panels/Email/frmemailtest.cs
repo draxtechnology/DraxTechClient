@@ -97,31 +97,8 @@ namespace DraxClient.Panels.Email
             catch (Exception ex) { return "Error: " + ex; }
         }
 
-        private async Task<string> sendserver(string message)
-        {
-            using (NamedPipeClientStream pipe = new NamedPipeClientStream(".", PipeProtocol.SendPipeName, PipeDirection.InOut))
-            {
-                pipe.Connect(5000);
-                pipe.ReadMode = PipeTransmissionMode.Message;
-                byte[] ba = Encoding.Default.GetBytes(message);
-                pipe.Write(ba, 0, ba.Length);
-                var result = await Task.Run(() => readmessage(pipe));
-                string strresponse = PipeProtocol.Decode(Encoding.Default.GetString(result));
-                Console.WriteLine("Response received from Send server: " + strresponse);
-                return strresponse;
-            }
-        }
-
-        private static byte[] readmessage(PipeStream pipe)
-        {
-            byte[] buffer = new byte[1024];
-            using (var ms = new MemoryStream())
-            {
-                do { var rb = pipe.Read(buffer, 0, buffer.Length); ms.Write(buffer, 0, rb); }
-                while (!pipe.IsMessageComplete);
-                return ms.ToArray();
-            }
-        }
+        private Task<string> sendserver(string message) =>
+            PipeProtocol.SendAsync(message, 5000);
 
         private void btcancel_Click(object sender, EventArgs e)
         {
