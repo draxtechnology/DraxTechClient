@@ -75,7 +75,7 @@
             // cbType
             // 
             cbType.FormattingEnabled = true;
-            cbType.Location = new Point(31, 75);
+            cbType.Location = new Point(12, 75);
             cbType.Margin = new Padding(3, 2, 3, 2);
             cbType.Name = "cbType";
             cbType.Size = new Size(133, 23);
@@ -87,10 +87,10 @@
             btOn.FlatAppearance.BorderSize = 0;
             btOn.FlatStyle = FlatStyle.Flat;
             btOn.ForeColor = Color.White;
-            btOn.Location = new Point(186, 76);
+            btOn.Location = new Point(158, 76);
             btOn.Margin = new Padding(3, 2, 3, 2);
             btOn.Name = "btOn";
-            btOn.Size = new Size(82, 22);
+            btOn.Size = new Size(67, 22);
             btOn.TabIndex = 7;
             btOn.Text = "ON";
             btOn.UseVisualStyleBackColor = false;
@@ -102,10 +102,10 @@
             btReset.FlatAppearance.BorderSize = 0;
             btReset.FlatStyle = FlatStyle.Flat;
             btReset.ForeColor = Color.White;
-            btReset.Location = new Point(297, 75);
+            btReset.Location = new Point(238, 75);
             btReset.Margin = new Padding(3, 2, 3, 2);
             btReset.Name = "btReset";
-            btReset.Size = new Size(82, 23);
+            btReset.Size = new Size(55, 23);
             btReset.TabIndex = 8;
             btReset.Text = "RESET";
             btReset.UseVisualStyleBackColor = false;
@@ -117,10 +117,10 @@
             btResetAll.FlatAppearance.BorderSize = 0;
             btResetAll.FlatStyle = FlatStyle.Flat;
             btResetAll.ForeColor = Color.White;
-            btResetAll.Location = new Point(297, 111);
+            btResetAll.Location = new Point(306, 75);
             btResetAll.Margin = new Padding(3, 2, 3, 2);
             btResetAll.Name = "btResetAll";
-            btResetAll.Size = new Size(82, 23);
+            btResetAll.Size = new Size(72, 23);
             btResetAll.TabIndex = 12;
             btResetAll.Text = "RESET ALL";
             btResetAll.UseVisualStyleBackColor = false;
@@ -156,10 +156,10 @@
             button1.FlatAppearance.BorderSize = 0;
             button1.FlatStyle = FlatStyle.Flat;
             button1.ForeColor = Color.White;
-            button1.Location = new Point(297, 111);
+            button1.Location = new Point(306, 75);
             button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(82, 23);
+            button1.Size = new Size(72, 23);
             button1.TabIndex = 12;
             button1.Text = "RESET ALL";
             button1.UseVisualStyleBackColor = false;
@@ -169,7 +169,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(394, 147);
+            ClientSize = new Size(394, 108);
             Controls.Add(button1);
             Controls.Add(btResetAll);
             Controls.Add(tbDevice);

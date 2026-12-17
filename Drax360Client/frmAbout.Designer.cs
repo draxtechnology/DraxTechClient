@@ -45,7 +45,7 @@
             // 
             // btcopy
             // 
-            btcopy.Location = new Point(285, 131);
+            btcopy.Location = new Point(284, 89);
             btcopy.Margin = new Padding(3, 2, 3, 2);
             btcopy.Name = "btcopy";
             btcopy.Size = new Size(112, 39);
@@ -57,7 +57,7 @@
             // lblversion
             // 
             lblversion.AutoSize = true;
-            lblversion.Location = new Point(26, 138);
+            lblversion.Location = new Point(12, 81);
             lblversion.Name = "lblversion";
             lblversion.Size = new Size(27, 15);
             lblversion.TabIndex = 3;
@@ -67,7 +67,7 @@
             // lbcopyright
             // 
             lbcopyright.AutoSize = true;
-            lbcopyright.Location = new Point(157, 216);
+            lbcopyright.Location = new Point(128, 146);
             lbcopyright.Name = "lbcopyright";
             lbcopyright.Size = new Size(141, 15);
             lbcopyright.TabIndex = 4;
@@ -92,7 +92,7 @@
             // lblclientversion
             // 
             lblclientversion.AutoSize = true;
-            lblclientversion.Location = new Point(26, 163);
+            lblclientversion.Location = new Point(12, 113);
             lblclientversion.Name = "lblclientversion";
             lblclientversion.Size = new Size(27, 15);
             lblclientversion.TabIndex = 7;
@@ -124,7 +124,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
-            ClientSize = new Size(454, 235);
+            ClientSize = new Size(414, 180);
             Controls.Add(lbNwm);
             Controls.Add(label2);
             Controls.Add(lblclientversion);

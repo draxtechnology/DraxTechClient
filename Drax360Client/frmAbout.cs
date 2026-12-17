@@ -31,6 +31,7 @@ namespace DraxClient
             string[] parts = versions.Split('|');
             lblversion.Text = "Service Version: V" + (parts.Length > 0 && !parts[0].StartsWith("Error") ? parts[0] : "Unavailable");
             lbNwm.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower());
+            this.Text = "About " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower()) + " Network Manager";
         }
 
         private string sendcmd(string cmd, string parameters = "")
