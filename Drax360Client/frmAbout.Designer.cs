@@ -36,7 +36,6 @@
             timer1 = new System.Windows.Forms.Timer(components);
             pictureBox1 = new PictureBox();
             lblclientversion = new Label();
-            label2 = new Label();
             bindingSource1 = new BindingSource(components);
             lbNwm = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -100,22 +99,11 @@
             lblclientversion.Text = "xxxx";
             lblclientversion.TextAlign = ContentAlignment.TopCenter;
             // 
-            // label2
-            // 
-            label2.AutoSize = false;
-            label2.Font = new Font("Segoe UI", 10F);
-            label2.Location = new Point(269, 36);
-            label2.Name = "label2";
-            label2.Size = new Size(124, 23);
-            label2.TextAlign = ContentAlignment.TopCenter;
-            label2.TabIndex = 9;
-            label2.Text = "Network Manager";
-            // 
             // lbNwm
             // 
             lbNwm.AutoSize = false;
             lbNwm.Font = new Font("Segoe UI", 10F);
-            lbNwm.Location = new Point(269, 9);
+            lbNwm.Location = new Point(269, 22);
             lbNwm.Name = "lbNwm";
             lbNwm.Size = new Size(124, 23);
             lbNwm.TextAlign = ContentAlignment.TopCenter;
@@ -129,7 +117,6 @@
             BackColor = SystemColors.Window;
             ClientSize = new Size(414, 170);
             Controls.Add(lbNwm);
-            Controls.Add(label2);
             Controls.Add(lblclientversion);
             Controls.Add(pictureBox1);
             Controls.Add(lbcopyright);
@@ -155,7 +142,6 @@
         private System.Windows.Forms.Timer timer1;
         private PictureBox pictureBox1;
         private Label lblclientversion;
-        private Label label2;
         private BindingSource bindingSource1;
         private Label lbNwm;
     }
