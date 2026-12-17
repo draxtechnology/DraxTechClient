@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Globalization;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
@@ -9,6 +10,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace DraxClient
 {
@@ -28,7 +30,8 @@ namespace DraxClient
             string versions = sendcmd("GETVERSIONS");
             string[] parts = versions.Split('|');
             lblversion.Text = "Service Version: V" + (parts.Length > 0 && !parts[0].StartsWith("Error") ? parts[0] : "Unavailable");
-            lblpanelversion.Text = _panelType + " Panel Version: V" + (parts.Length > 1 ? parts[1] : "Unavailable");
+            lblpanelversion.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower()) + " Panel Version: V" + (parts.Length > 1 ? parts[1] : "Unavailable");
+            lbNwm.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower());
         }
 
         private string sendcmd(string cmd, string parameters = "")

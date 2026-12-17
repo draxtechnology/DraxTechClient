@@ -39,16 +39,17 @@
             lblclientversion = new Label();
             label2 = new Label();
             bindingSource1 = new BindingSource(components);
+            lbNwm = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             SuspendLayout();
             // 
             // btcopy
             // 
-            btcopy.Location = new Point(197, 259);
+            btcopy.Location = new Point(285, 131);
             btcopy.Margin = new Padding(3, 2, 3, 2);
             btcopy.Name = "btcopy";
-            btcopy.Size = new Size(190, 39);
+            btcopy.Size = new Size(112, 39);
             btcopy.TabIndex = 8;
             btcopy.Text = "Copy Version Info";
             btcopy.UseVisualStyleBackColor = true;
@@ -57,7 +58,7 @@
             // lblversion
             // 
             lblversion.AutoSize = true;
-            lblversion.Location = new Point(206, 168);
+            lblversion.Location = new Point(26, 155);
             lblversion.Name = "lblversion";
             lblversion.Size = new Size(27, 15);
             lblversion.TabIndex = 3;
@@ -67,7 +68,7 @@
             // lbcopyright
             // 
             lbcopyright.AutoSize = true;
-            lbcopyright.Location = new Point(206, 314);
+            lbcopyright.Location = new Point(157, 216);
             lbcopyright.Name = "lbcopyright";
             lbcopyright.Size = new Size(141, 15);
             lbcopyright.TabIndex = 4;
@@ -82,7 +83,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(197, 8);
+            pictureBox1.Location = new Point(12, 2);
             pictureBox1.Margin = new Padding(3, 2, 3, 2);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(190, 59);
@@ -92,7 +93,7 @@
             // lblpanelversion
             // 
             lblpanelversion.AutoSize = true;
-            lblpanelversion.Location = new Point(206, 132);
+            lblpanelversion.Location = new Point(26, 128);
             lblpanelversion.Name = "lblpanelversion";
             lblpanelversion.Size = new Size(27, 15);
             lblpanelversion.TabIndex = 6;
@@ -102,7 +103,7 @@
             // lblclientversion
             // 
             lblclientversion.AutoSize = true;
-            lblclientversion.Location = new Point(206, 204);
+            lblclientversion.Location = new Point(26, 185);
             lblclientversion.Name = "lblclientversion";
             lblclientversion.Size = new Size(27, 15);
             lblclientversion.TabIndex = 7;
@@ -112,19 +113,30 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(206, 85);
+            label2.Font = new Font("Segoe UI", 10F);
+            label2.Location = new Point(284, 36);
             label2.Name = "label2";
-            label2.Size = new Size(164, 25);
+            label2.Size = new Size(120, 19);
             label2.TabIndex = 9;
             label2.Text = "Network Manager";
+            // 
+            // lbNwm
+            // 
+            lbNwm.AutoSize = true;
+            lbNwm.Font = new Font("Segoe UI", 10F);
+            lbNwm.Location = new Point(284, 9);
+            lbNwm.Name = "lbNwm";
+            lbNwm.Size = new Size(45, 19);
+            lbNwm.TabIndex = 10;
+            lbNwm.Text = "label1";
             // 
             // frmAbout
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
-            ClientSize = new Size(537, 338);
+            ClientSize = new Size(454, 235);
+            Controls.Add(lbNwm);
             Controls.Add(label2);
             Controls.Add(lblclientversion);
             Controls.Add(lblpanelversion);
@@ -155,5 +167,6 @@
         private Label lblclientversion;
         private Label label2;
         private BindingSource bindingSource1;
+        private Label lbNwm;
     }
 }
