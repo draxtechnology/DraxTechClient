@@ -24,14 +24,22 @@ namespace DraxClient
             InitializeComponent();
 
             string clientVersion = Assembly.GetEntryAssembly().GetCustomAttribute<AssemblyFileVersionAttribute>().Version;
-            lblclientversion.Text = "Client Version: V" + clientVersion;
+            lblclientversion.Text = "Client Version: V" + InstallerVersion(clientVersion);
 
             string _panelType = sendcmd("GetPanelType");
             string versions = sendcmd("GETVERSIONS");
             string[] parts = versions.Split('|');
-            lblversion.Text = "Service Version: V" + (parts.Length > 0 && !parts[0].StartsWith("Error") ? parts[0] : "Unavailable");
+            lblversion.Text = "Service Version: V" + (parts.Length > 0 && !parts[0].StartsWith("Error") ? InstallerVersion(parts[0]) : "Unavailable");
             lbNwm.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower());
             this.Text = "About " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower()) + " Network Manager";
+        }
+
+        // Shows a file version the way Programs and Features shows the installed
+        // release: the installers drop the third field (file 1.0.0.N is MSI 1.0.N).
+        private static string InstallerVersion(string fileVersion)
+        {
+            string[] f = fileVersion.Split('.');
+            return f.Length == 4 ? f[0] + "." + f[1] + "." + f[3] : fileVersion;
         }
 
         private string sendcmd(string cmd, string parameters = "")
