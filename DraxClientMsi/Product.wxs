@@ -2,9 +2,14 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
 
+  <!-- Version convention: tracks the client's FileVersion with the third
+       field dropped - file 1.0.0.N installs as MSI 1.0.N, so Programs and
+       Features and the About box read as the same release (as the service).
+       Bump BOTH together (DraxClient.csproj + here); MSI won't upgrade over
+       an equal version. -->
   <Package Name="Drax Technology Client"
            Manufacturer="Drax Technology"
-           Version="1.0.12"
+           Version="1.0.32"
            UpgradeCode="BCDEEC3D-DD83-44D7-9AC4-783B277ECBC5"
            Scope="perMachine"
            InstallerVersion="500">

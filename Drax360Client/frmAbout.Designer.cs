@@ -35,7 +35,6 @@
             lbcopyright = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             pictureBox1 = new PictureBox();
-            lblpanelversion = new Label();
             lblclientversion = new Label();
             label2 = new Label();
             bindingSource1 = new BindingSource(components);
@@ -58,7 +57,7 @@
             // lblversion
             // 
             lblversion.AutoSize = true;
-            lblversion.Location = new Point(26, 155);
+            lblversion.Location = new Point(26, 138);
             lblversion.Name = "lblversion";
             lblversion.Size = new Size(27, 15);
             lblversion.TabIndex = 3;
@@ -90,20 +89,10 @@
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
-            // lblpanelversion
-            // 
-            lblpanelversion.AutoSize = true;
-            lblpanelversion.Location = new Point(26, 128);
-            lblpanelversion.Name = "lblpanelversion";
-            lblpanelversion.Size = new Size(27, 15);
-            lblpanelversion.TabIndex = 6;
-            lblpanelversion.Text = "xxxx";
-            lblpanelversion.TextAlign = ContentAlignment.TopCenter;
-            // 
             // lblclientversion
             // 
             lblclientversion.AutoSize = true;
-            lblclientversion.Location = new Point(26, 185);
+            lblclientversion.Location = new Point(26, 163);
             lblclientversion.Name = "lblclientversion";
             lblclientversion.Size = new Size(27, 15);
             lblclientversion.TabIndex = 7;
@@ -139,7 +128,6 @@
             Controls.Add(lbNwm);
             Controls.Add(label2);
             Controls.Add(lblclientversion);
-            Controls.Add(lblpanelversion);
             Controls.Add(pictureBox1);
             Controls.Add(lbcopyright);
             Controls.Add(lblversion);
@@ -163,7 +151,6 @@
         private Label lbcopyright;
         private System.Windows.Forms.Timer timer1;
         private PictureBox pictureBox1;
-        private Label lblpanelversion;
         private Label lblclientversion;
         private Label label2;
         private BindingSource bindingSource1;

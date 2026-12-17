@@ -30,7 +30,6 @@ namespace DraxClient
             string versions = sendcmd("GETVERSIONS");
             string[] parts = versions.Split('|');
             lblversion.Text = "Service Version: V" + (parts.Length > 0 && !parts[0].StartsWith("Error") ? parts[0] : "Unavailable");
-            lblpanelversion.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower()) + " Panel Version: V" + (parts.Length > 1 ? parts[1] : "Unavailable");
             lbNwm.Text = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(_panelType.ToLower());
         }
 
@@ -54,7 +53,6 @@ namespace DraxClient
         private void btcopy_Click(object sender, EventArgs e)
         {
             string info = lblversion.Text + Environment.NewLine
-                        + lblpanelversion.Text + Environment.NewLine
                         + lblclientversion.Text;
             Clipboard.SetText(info);
         }
