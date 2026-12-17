@@ -23,8 +23,20 @@
   <PropertyGroup>
     <DraxClientProject>$(MSBuildProjectDirectory)\..\Drax360Client\DraxClient.csproj</DraxClientProject>
     <DraxClientTargetDir>$(MSBuildProjectDirectory)\..\Drax360Client\bin\$(Configuration)\net10.0-windows\</DraxClientTargetDir>
-    <DefineConstants>$(DefineConstants);DraxClient.TargetDir=$(DraxClientTargetDir)</DefineConstants>
+    <!-- The installer version comes from the client's FileVersion with the
+         third field dropped (file 1.0.0.N installs as MSI 1.0.N, as the
+         service), so bumping DraxClient.csproj is all a release needs. MSI
+         only compares the first three fields, which is why 1.0.0.N itself
+         can't be used. -->
+    <DraxClientFileVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText($(DraxClientProject))), '&lt;FileVersion&gt;\s*([0-9.]+)\s*&lt;/FileVersion&gt;').Groups[1].Value)</DraxClientFileVersion>
+    <DraxClientMsiVersion>$([System.Text.RegularExpressions.Regex]::Replace($(DraxClientFileVersion), '^(\d+)\.(\d+)\.\d+\.(\d+)$', '$1.$2.$3'))</DraxClientMsiVersion>
+    <DefineConstants>$(DefineConstants);DraxClient.TargetDir=$(DraxClientTargetDir);DraxClientMsiVersion=$(DraxClientMsiVersion)</DefineConstants>
   </PropertyGroup>
+
+  <Target Name="CheckDraxClientVersion" BeforeTargets="CoreCompile">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(DraxClientMsiVersion)', '^\d+\.\d+\.\d+$'))"
+           Text="Could not read a 1.0.0.N FileVersion from $(DraxClientProject) (got '$(DraxClientFileVersion)')." />
+  </Target>
 
   <Target Name="BuildDraxClient" BeforeTargets="CoreCompile">
     <!-- Restore in its own evaluation (the unique property forces one), then build. -->
