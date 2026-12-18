@@ -114,6 +114,13 @@
             label1 = new Label();
             tbGalaxyIP = new TextBox();
             tabPage1 = new TabPage();
+            label2 = new Label();
+            tbRSMOffset = new TextBox();
+            tbRSMAddZone = new CheckBox();
+            tbRSMIsolation = new CheckBox();
+            tbRSMGlobalReset = new CheckBox();
+            cbNodeTimeout = new ComboBox();
+            label3 = new Label();
             pnlFooter.SuspendLayout();
             tabPage.SuspendLayout();
             tpserialsettings.SuspendLayout();
@@ -633,6 +640,13 @@
             // tprsm
             // 
             tprsm.BackColor = Color.FromArgb(245, 246, 250);
+            tprsm.Controls.Add(label3);
+            tprsm.Controls.Add(cbNodeTimeout);
+            tprsm.Controls.Add(tbRSMGlobalReset);
+            tprsm.Controls.Add(tbRSMIsolation);
+            tprsm.Controls.Add(tbRSMAddZone);
+            tprsm.Controls.Add(label2);
+            tprsm.Controls.Add(tbRSMOffset);
             tprsm.Controls.Add(btnNodes);
             tprsm.Location = new Point(4, 24);
             tprsm.Name = "tprsm";
@@ -643,7 +657,7 @@
             // 
             // btnNodes
             // 
-            btnNodes.Location = new Point(86, 18);
+            btnNodes.Location = new Point(24, 220);
             btnNodes.Margin = new Padding(3, 4, 3, 4);
             btnNodes.Name = "btnNodes";
             btnNodes.Size = new Size(114, 40);
@@ -1021,6 +1035,70 @@
             tabPage1.Text = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(24, 25);
+            label2.Name = "label2";
+            label2.Size = new Size(68, 15);
+            label2.TabIndex = 5;
+            label2.Tag = "fieldlabel";
+            label2.Text = "AMX Offset";
+            // 
+            // tbRSMOffset
+            // 
+            tbRSMOffset.BorderStyle = BorderStyle.FixedSingle;
+            tbRSMOffset.Location = new Point(107, 17);
+            tbRSMOffset.Name = "tbRSMOffset";
+            tbRSMOffset.Size = new Size(78, 23);
+            tbRSMOffset.TabIndex = 6;
+            // 
+            // tbRSMAddZone
+            // 
+            tbRSMAddZone.AutoSize = true;
+            tbRSMAddZone.Location = new Point(24, 101);
+            tbRSMAddZone.Name = "tbRSMAddZone";
+            tbRSMAddZone.Size = new Size(186, 19);
+            tbRSMAddZone.TabIndex = 7;
+            tbRSMAddZone.Text = "Add Zone Numbers / Isolation";
+            // 
+            // tbRSMIsolation
+            // 
+            tbRSMIsolation.AutoSize = true;
+            tbRSMIsolation.Location = new Point(24, 139);
+            tbRSMIsolation.Name = "tbRSMIsolation";
+            tbRSMIsolation.Size = new Size(219, 19);
+            tbRSMIsolation.TabIndex = 8;
+            tbRSMIsolation.Text = "Automatically Populate Isolation List";
+            // 
+            // tbRSMGlobalReset
+            // 
+            tbRSMGlobalReset.AutoSize = true;
+            tbRSMGlobalReset.Location = new Point(24, 177);
+            tbRSMGlobalReset.Name = "tbRSMGlobalReset";
+            tbRSMGlobalReset.Size = new Size(181, 19);
+            tbRSMGlobalReset.TabIndex = 9;
+            tbRSMGlobalReset.Text = "DX/Pearl/Kentec Global Reset";
+            // 
+            // cbNodeTimeout
+            // 
+            cbNodeTimeout.BackColor = SystemColors.Window;
+            cbNodeTimeout.FormattingEnabled = true;
+            cbNodeTimeout.Location = new Point(107, 59);
+            cbNodeTimeout.Name = "cbNodeTimeout";
+            cbNodeTimeout.Size = new Size(140, 23);
+            cbNodeTimeout.TabIndex = 10;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(8, 62);
+            label3.Name = "label3";
+            label3.Size = new Size(84, 15);
+            label3.TabIndex = 11;
+            label3.Tag = "fieldlabel";
+            label3.Text = "Node Timeout";
+            // 
             // frmSetup
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1046,6 +1124,7 @@
             tpemail.ResumeLayout(false);
             tpemail.PerformLayout();
             tprsm.ResumeLayout(false);
+            tprsm.PerformLayout();
             tbGent.ResumeLayout(false);
             tbGent.PerformLayout();
             tpInspire.ResumeLayout(false);
@@ -1155,5 +1234,12 @@
         private TabPage tabPage2;
         private Label label1;
         private TextBox tbGalaxyIP;
+        private Label label2;
+        private TextBox tbRSMOffset;
+        private CheckBox tbRSMGlobalReset;
+        private CheckBox tbRSMIsolation;
+        private CheckBox tbRSMAddZone;
+        private Label label3;
+        private ComboBox cbNodeTimeout;
     }
 }

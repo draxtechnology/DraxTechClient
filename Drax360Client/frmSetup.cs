@@ -571,6 +571,33 @@ namespace DraxClient
                 case "RSM":
                     tabPage.TabPages.Remove(tpserialsettings);
                     tabPage.TabPages.Add(tprsm);
+
+                    this.tbRSMOffset.Text = sendcmd("SETTINGSGET|SETUP,AmxAddress");
+
+                    string result1 = sendcmd("SETTINGSGET|SETUP,ZoneTexts");
+                    this.tbRSMAddZone.Checked = result1 == "1" || result1 == "True";
+
+                    result1 = sendcmd("SETTINGSGET|SETUP,Isolations");
+                    this.tbRSMIsolation.Checked = result1 == "1" || result1 == "True";
+
+                    result1 = sendcmd("SETTINGSGET|SETUP,DXCReset");
+                    this.tbRSMGlobalReset.Checked = result1 == "1" || result1 == "True";
+
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "60 seconds", Value = "1" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "2 minutes", Value = "2" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "3 minutes", Value = "3" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "5 minutes", Value = "5" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "10 minutes", Value = "10" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "20 minutes", Value = "20" });
+                    cbNodeTimeout.Items.Add(new ComboBoxItem { Text = "30 minutes", Value = "30" });
+
+                    string rsmresult = sendcmd("SETTINGSGET|SETUP,Timeout");
+
+                    foreach (ComboBoxItem item in cbNodeTimeout.Items)
+                    {
+                        if (item.Value == rsmresult) { cbNodeTimeout.SelectedItem = item; break; }
+                    }
+
                     break;
 
                 case "EMAIL":
@@ -942,6 +969,15 @@ namespace DraxClient
                     if (_panelType == "GALAXY")
                     {
                         sendcmd($"SETTINGSSET|SETUP,EVENTLISTENIPADDRESS,{this.tbGalaxyIP.Text}");
+                    }
+
+                    if (_panelType == "RSM")
+                    {
+                        sendcmd($"SETTINGSSET|SETUP,AmxAddress,{this.tbRSMOffset.Text}");
+                        sendcmd($"SETTINGSSET|SETUP,ZoneTexts,{(tbRSMAddZone.Checked ? "1" : "0")}");
+                        sendcmd($"SETTINGSSET|SETUP,Isolations,{(tbRSMIsolation.Checked ? "1" : "0")}");
+                        sendcmd($"SETTINGSSET|SETUP,ZoneTexts,{(tbRSMGlobalReset.Checked ? "1" : "0")}");
+                        sendcmd($"SETTINGSSET|SETUP,Timeout,{this.cbNodeTimeout.Text}");
                     }
                 }
             }
