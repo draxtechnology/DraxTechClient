@@ -229,7 +229,6 @@ namespace DraxClient
 
         private void StyleComboBox(ComboBox cb)
         {
-            cb.FlatStyle = FlatStyle.Flat;
             cb.BackColor = clrSurface;
             cb.ForeColor = clrTextPrimary;
             cb.Font = new Font("Segoe UI", 9f);

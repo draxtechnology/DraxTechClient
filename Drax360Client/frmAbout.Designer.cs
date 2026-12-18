@@ -66,13 +66,12 @@
             // 
             // lbcopyright
             // 
-            lbcopyright.AutoSize = false;
             lbcopyright.Location = new Point(0, 142);
             lbcopyright.Name = "lbcopyright";
             lbcopyright.Size = new Size(414, 21);
-            lbcopyright.TextAlign = ContentAlignment.TopCenter;
             lbcopyright.TabIndex = 4;
             lbcopyright.Text = "Copyright Drax Ltd - 2026";
+            lbcopyright.TextAlign = ContentAlignment.TopCenter;
             // 
             // timer1
             // 
@@ -102,25 +101,23 @@
             // 
             // label2
             // 
-            label2.AutoSize = false;
             label2.Font = new Font("Segoe UI", 10F);
             label2.Location = new Point(269, 36);
             label2.Name = "label2";
-            label2.Size = new Size(124, 23);
-            label2.TextAlign = ContentAlignment.TopCenter;
+            label2.Size = new Size(145, 23);
             label2.TabIndex = 9;
-            label2.Text = "Network Manager";
+            label2.Text = "Network Manager";
+            label2.TextAlign = ContentAlignment.TopCenter;
             // 
             // lbNwm
             // 
-            lbNwm.AutoSize = false;
             lbNwm.Font = new Font("Segoe UI", 10F);
             lbNwm.Location = new Point(269, 9);
             lbNwm.Name = "lbNwm";
             lbNwm.Size = new Size(124, 23);
-            lbNwm.TextAlign = ContentAlignment.TopCenter;
             lbNwm.TabIndex = 10;
             lbNwm.Text = "label1";
+            lbNwm.TextAlign = ContentAlignment.TopCenter;
             // 
             // frmAbout
             // 

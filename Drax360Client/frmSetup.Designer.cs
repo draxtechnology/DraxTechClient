@@ -138,7 +138,7 @@
             pnlFooter.Controls.Add(btApply);
             pnlFooter.Controls.Add(btok);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 318);
+            pnlFooter.Location = new Point(0, 300);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.Padding = new Padding(0, 10, 12, 10);
             pnlFooter.Size = new Size(590, 52);
@@ -147,7 +147,7 @@
             // btcancel
             // 
             btcancel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btcancel.Location = new Point(487, 10);
+            btcancel.Location = new Point(487, 12);
             btcancel.Name = "btcancel";
             btcancel.Size = new Size(80, 30);
             btcancel.TabIndex = 2;
@@ -157,7 +157,7 @@
             // btApply
             // 
             btApply.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btApply.Location = new Point(397, 11);
+            btApply.Location = new Point(397, 13);
             btApply.Name = "btApply";
             btApply.Size = new Size(80, 30);
             btApply.TabIndex = 1;
@@ -167,7 +167,7 @@
             // btok
             // 
             btok.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btok.Location = new Point(307, 11);
+            btok.Location = new Point(307, 13);
             btok.Name = "btok";
             btok.Size = new Size(80, 30);
             btok.TabIndex = 0;
@@ -189,7 +189,7 @@
             tabPage.Location = new Point(0, 0);
             tabPage.Name = "tabPage";
             tabPage.SelectedIndex = 0;
-            tabPage.Size = new Size(590, 318);
+            tabPage.Size = new Size(590, 300);
             tabPage.TabIndex = 0;
             // 
             // tpserialsettings
@@ -215,7 +215,7 @@
             tpserialsettings.Location = new Point(4, 24);
             tpserialsettings.Name = "tpserialsettings";
             tpserialsettings.Padding = new Padding(16, 14, 16, 8);
-            tpserialsettings.Size = new Size(582, 290);
+            tpserialsettings.Size = new Size(582, 272);
             tpserialsettings.TabIndex = 0;
             tpserialsettings.Text = "Serial Settings";
             // 
@@ -379,7 +379,7 @@
             tpsettings.Location = new Point(4, 24);
             tpsettings.Name = "tpsettings";
             tpsettings.Padding = new Padding(16, 14, 16, 8);
-            tpsettings.Size = new Size(582, 290);
+            tpsettings.Size = new Size(582, 272);
             tpsettings.TabIndex = 1;
             tpsettings.Text = "Settings";
             // 
@@ -408,7 +408,7 @@
             tpadvanced.Location = new Point(4, 24);
             tpadvanced.Name = "tpadvanced";
             tpadvanced.Padding = new Padding(16, 14, 16, 8);
-            tpadvanced.Size = new Size(582, 290);
+            tpadvanced.Size = new Size(582, 272);
             tpadvanced.TabIndex = 2;
             tpadvanced.Text = "Advanced Panel";
             // 
@@ -522,7 +522,7 @@
             tpemail.Location = new Point(4, 24);
             tpemail.Name = "tpemail";
             tpemail.Padding = new Padding(16, 14, 16, 8);
-            tpemail.Size = new Size(582, 290);
+            tpemail.Size = new Size(582, 272);
             tpemail.TabIndex = 3;
             tpemail.Text = "Email";
             // 
@@ -637,13 +637,13 @@
             tprsm.Location = new Point(4, 24);
             tprsm.Name = "tprsm";
             tprsm.Padding = new Padding(16, 14, 16, 8);
-            tprsm.Size = new Size(582, 290);
+            tprsm.Size = new Size(582, 272);
             tprsm.TabIndex = 4;
             tprsm.Text = "RSM";
             // 
             // btnNodes
             // 
-            btnNodes.Location = new Point(140, 21);
+            btnNodes.Location = new Point(86, 18);
             btnNodes.Margin = new Padding(3, 4, 3, 4);
             btnNodes.Name = "btnNodes";
             btnNodes.Size = new Size(114, 40);
@@ -669,7 +669,7 @@
             tbGent.Location = new Point(4, 24);
             tbGent.Name = "tbGent";
             tbGent.Padding = new Padding(3);
-            tbGent.Size = new Size(582, 290);
+            tbGent.Size = new Size(582, 272);
             tbGent.TabIndex = 5;
             tbGent.Text = "Gent Panel";
             // 
@@ -780,7 +780,7 @@
             tpInspire.Location = new Point(4, 24);
             tpInspire.Name = "tpInspire";
             tpInspire.Padding = new Padding(3);
-            tpInspire.Size = new Size(582, 290);
+            tpInspire.Size = new Size(582, 272);
             tpInspire.TabIndex = 6;
             tpInspire.Text = "Inspire Panel";
             tpInspire.UseVisualStyleBackColor = true;
@@ -873,7 +873,7 @@
             tbTaktis.Location = new Point(4, 24);
             tbTaktis.Name = "tbTaktis";
             tbTaktis.Padding = new Padding(3);
-            tbTaktis.Size = new Size(582, 290);
+            tbTaktis.Size = new Size(582, 272);
             tbTaktis.TabIndex = 7;
             tbTaktis.Text = "Taktis Panel";
             tbTaktis.UseVisualStyleBackColor = true;
@@ -990,7 +990,7 @@
             tbGalaxy.Location = new Point(4, 24);
             tbGalaxy.Name = "tbGalaxy";
             tbGalaxy.Padding = new Padding(3);
-            tbGalaxy.Size = new Size(582, 290);
+            tbGalaxy.Size = new Size(582, 272);
             tbGalaxy.TabIndex = 8;
             tbGalaxy.Text = "Galaxy";
             tbGalaxy.UseVisualStyleBackColor = true;
@@ -1025,7 +1025,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(590, 370);
+            ClientSize = new Size(590, 352);
             Controls.Add(tabPage);
             Controls.Add(pnlFooter);
             Icon = (Icon)resources.GetObject("$this.Icon");
