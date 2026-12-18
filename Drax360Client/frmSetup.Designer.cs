@@ -43,7 +43,6 @@
             lbporttext = new Label();
             cbComport = new ComboBox();
             lbdata = new Label();
-            lblCalibration = new Label();
             lbbaud = new Label();
             label6 = new Label();
             tbOffset = new TextBox();
@@ -112,9 +111,9 @@
             tbSingleIP = new TextBox();
             label12 = new Label();
             tbGalaxy = new TabPage();
-            tabPage1 = new TabPage();
-            tbGalaxyIP = new TextBox();
             label1 = new Label();
+            tbGalaxyIP = new TextBox();
+            tabPage1 = new TabPage();
             pnlFooter.SuspendLayout();
             tabPage.SuspendLayout();
             tpserialsettings.SuspendLayout();
@@ -208,7 +207,6 @@
             tpserialsettings.Controls.Add(lbporttext);
             tpserialsettings.Controls.Add(cbComport);
             tpserialsettings.Controls.Add(lbdata);
-            tpserialsettings.Controls.Add(lblCalibration);
             tpserialsettings.Controls.Add(lbbaud);
             tpserialsettings.Controls.Add(label6);
             tpserialsettings.Controls.Add(tbOffset);
@@ -233,7 +231,6 @@
             // 
             // cbStopBits
             // 
-            cbStopBits.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStopBits.FormattingEnabled = true;
             cbStopBits.Location = new Point(393, 184);
             cbStopBits.Name = "cbStopBits";
@@ -313,8 +310,6 @@
             // cbComport
             // 
             cbComport.BackColor = SystemColors.Window;
-            cbComport.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbComport.FlatStyle = FlatStyle.Popup;
             cbComport.FormattingEnabled = true;
             cbComport.Location = new Point(16, 122);
             cbComport.Name = "cbComport";
@@ -331,16 +326,6 @@
             lbdata.Tag = "fieldlabel";
             lbdata.Text = "Data Bits";
             // 
-            // lblCalibration
-            // 
-            lblCalibration.AutoSize = true;
-            lblCalibration.Location = new Point(16, 234);
-            lblCalibration.Name = "lblCalibration";
-            lblCalibration.Size = new Size(81, 15);
-            lblCalibration.TabIndex = 2;
-            lblCalibration.Tag = "section";
-            lblCalibration.Text = "CALIBRATION";
-            // 
             // lbbaud
             // 
             lbbaud.AutoSize = true;
@@ -354,23 +339,23 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(16, 256);
+            label6.Location = new Point(16, 238);
             label6.Name = "label6";
-            label6.Size = new Size(39, 15);
+            label6.Size = new Size(68, 15);
             label6.TabIndex = 3;
             label6.Tag = "fieldlabel";
-            label6.Text = "Offset";
+            label6.Text = "AMX Offset";
             // 
             // tbOffset
             // 
-            tbOffset.Location = new Point(217, 248);
+            tbOffset.BorderStyle = BorderStyle.FixedSingle;
+            tbOffset.Location = new Point(217, 230);
             tbOffset.Name = "tbOffset";
             tbOffset.Size = new Size(78, 23);
             tbOffset.TabIndex = 4;
             // 
             // cbParity
             // 
-            cbParity.DropDownStyle = ComboBoxStyle.DropDownList;
             cbParity.FormattingEnabled = true;
             cbParity.Location = new Point(217, 184);
             cbParity.Name = "cbParity";
@@ -1010,6 +995,22 @@
             tbGalaxy.Text = "Galaxy";
             tbGalaxy.UseVisualStyleBackColor = true;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(34, 71);
+            label1.Name = "label1";
+            label1.Size = new Size(62, 15);
+            label1.TabIndex = 1;
+            label1.Text = "IP Address";
+            // 
+            // tbGalaxyIP
+            // 
+            tbGalaxyIP.Location = new Point(116, 63);
+            tbGalaxyIP.Name = "tbGalaxyIP";
+            tbGalaxyIP.Size = new Size(193, 23);
+            tbGalaxyIP.TabIndex = 0;
+            // 
             // tabPage1
             // 
             tabPage1.Location = new Point(4, 24);
@@ -1019,22 +1020,6 @@
             tabPage1.TabIndex = 7;
             tabPage1.Text = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // tbGalaxyIP
-            // 
-            tbGalaxyIP.Location = new Point(116, 63);
-            tbGalaxyIP.Name = "tbGalaxyIP";
-            tbGalaxyIP.Size = new Size(193, 23);
-            tbGalaxyIP.TabIndex = 0;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(34, 71);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 15);
-            label1.TabIndex = 1;
-            label1.Text = "IP Address";
             // 
             // frmSetup
             // 
@@ -1082,7 +1067,6 @@
         // ── Field declarations ───────────────────────────────────────────────
         private Panel pnlFooter;
         private Panel pnlStatusDot;
-        private Label lblCalibration;
         private Button btApply;
         private Button btok;
         private Button btcancel;
